@@ -29,8 +29,12 @@ public:
         TJpgDec.setCallback(tft_output);
     }
 
-    bool fetchAndDisplay(const char* url) {
+    bool fetchAndDisplay(const char* url, int px = POSTER_X, int py = POSTER_Y, bool drawFrame = true) {
         if (!url || strlen(url) < 8) return false;
+        // Solo se descargan imagenes del CDN de TMDb. El certificado no se valida
+        // (setInsecure) para ahorrar RAM, asi que no se acepta ningun otro origen.
+        // Normalmente no se usa: todos los posters van integrados en la Flash.
+        if (strncmp(url, "https://image.tmdb.org/", 23) != 0) return false;
         if (WiFi.status() != WL_CONNECTED) return false;
 
         WiFiClientSecure client;
@@ -90,10 +94,10 @@ public:
         }
 
         Serial.printf("[Poster] Decodificando JPEG (%d bytes)...\n", len);
-        TJpgDec.drawJpg(POSTER_X, POSTER_Y, buffer, len);
+        TJpgDec.drawJpg(px, py, buffer, len);
         free(buffer);
 
-        tft.drawRoundRect(POSTER_X - 1, POSTER_Y - 1, POSTER_W + 2, POSTER_H + 2, 4, CLR_LB_BORDER);
+        if (drawFrame) tft.drawRoundRect(px - 1, py - 1, POSTER_W + 2, POSTER_H + 2, 4, CLR_LB_BORDER);
         return true;
     }
 

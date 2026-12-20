@@ -1,6 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include "embedded_posters.h"
+#include "embedded_posters_extra.h"
 
 enum MovieTheme {
     THEME_ALL_YEAR,
@@ -8,7 +9,8 @@ enum MovieTheme {
     THEME_CHRISTMAS,
     THEME_OSCARS,
     THEME_ANNIVERSARY,
-    THEME_LETTERBOXD_TOP
+    THEME_LETTERBOXD_TOP,
+    THEME_AUTEUR            // cine de autor (solo en la microSD)
 };
 
 enum AppLanguage {
@@ -51,7 +53,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "The Shining", 1980, "Stanley Kubrick",
         "Terror Psicologico", "Psychological Horror",
-        4.3f, THEME_HALLOWEEN,
+        4.2f, THEME_HALLOWEEN,
         "HALLOWEEN PICK", "HALLOWEEN PICK",
         "\"Aqui esta Johnny!\"", "\"Here is Johnny!\"",
         "Jack Nicholson improviso \"Here is Johnny!\". Kubrick rodo la toma de la puerta 60 veces con hachas reales.",
@@ -65,7 +67,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Halloween", 1978, "John Carpenter",
         "Slasher", "Slasher Horror",
-        4.0f, THEME_HALLOWEEN,
+        3.7f, THEME_HALLOWEEN,
         "HALLOWEEN PICK", "HALLOWEEN PICK",
         "\"La noche en que EL regreso a casa!\"", "\"The night HE came home!\"",
         "La mascara de Michael Myers era de William Shatner (Capitan Kirk) de 2 dolares pintada de blanco.",
@@ -79,7 +81,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Scream", 1996, "Wes Craven",
         "Terror / Meta", "Meta Horror / Slasher",
-        3.9f, THEME_HALLOWEEN,
+        4.0f, THEME_HALLOWEEN,
         "HALLOWEEN PICK", "HALLOWEEN PICK",
         "\"Cual es tu pelicula de terror favorita?\"", "\"Whats your favorite scary movie?\"",
         "El doblador de Ghostface llamaba a los telefonos reales de los actores desde una furgoneta oculta.",
@@ -93,7 +95,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Psycho", 1960, "Alfred Hitchcock",
         "Suspense", "Psychological Thriller",
-        4.4f, THEME_HALLOWEEN,
+        4.3f, THEME_HALLOWEEN,
         "HALLOWEEN PICK", "HALLOWEEN PICK",
         "\"El mejor amigo de un muchacho es su madre.\"", "\"A boys best friend is his mother.\"",
         "Hitchcock uso sirope de chocolate en la ducha porque en blanco y negro lucia mas denso que la sangre.",
@@ -107,7 +109,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Alien", 1979, "Ridley Scott",
         "Ciencia Ficcion", "Sci-Fi Horror",
-        4.3f, THEME_HALLOWEEN,
+        4.2f, THEME_HALLOWEEN,
         "HALLOWEEN PICK", "HALLOWEEN PICK",
         "\"En el espacio nadie puede oir tus gritos.\"", "\"In space no one can hear you scream.\"",
         "La reaccion al reventapechos fue autentica: Ridley Scott no aviso al elenco de la explosion sangrienta.",
@@ -135,7 +137,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "The Silence of the Lambs", 1991, "Jonathan Demme",
         "Thriller", "Psychological Thriller",
-        4.4f, THEME_HALLOWEEN,
+        4.3f, THEME_HALLOWEEN,
         "HALLOWEEN PICK", "HALLOWEEN PICK",
         "\"Uno del censo intento interrogarme. Me comi su higado con habas...\"", "\"A census taker tried to test me. I ate his liver with some fava beans...\"",
         "Anthony Hopkins solo sale 16 minutos en toda la pelicula, suficientes para ganar el Oscar a Mejor Actor.",
@@ -149,7 +151,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Hereditary", 2018, "Ari Aster",
         "Terror Psicologico", "Psychological Horror",
-        4.0f, THEME_HALLOWEEN,
+        3.9f, THEME_HALLOWEEN,
         "HALLOWEEN PICK", "HALLOWEEN PICK",
         "\"Hay cosas que se heredan... y no puedes escapar.\"", "\"Some things are in your blood... and you cant escape.\"",
         "Alex Wolff (Peter) se dio un golpe real contra el pupitre en clase, dislocandose la mandibula en la toma.",
@@ -205,7 +207,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "It's a Wonderful Life", 1946, "Frank Capra",
         "Drama Fantastico", "Holiday Classic",
-        4.4f, THEME_CHRISTMAS,
+        4.5f, THEME_CHRISTMAS,
         "CINE NAVIDENO", "CHRISTMAS SPECIAL",
         "\"Cada vez que suena una campana, un angel recibe sus alas.\"", "\"Every time a bell rings, an angel gets his wings.\"",
         "Invento la nieve de cine moderna mezclando agua, jabon y espuma de extintor para caminar sin ruido.",
@@ -219,7 +221,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Pulp Fiction", 1994, "Quentin Tarantino",
         "Crimen / Culto", "Crime / Cult Classic",
-        4.5f, THEME_ANNIVERSARY,
+        4.2f, THEME_ANNIVERSARY,
         "ANIVERSARIO (30 ANOS)", "ANNIVERSARY (30 YRS)",
         "\"Ezequiel 25:17. El camino del hombre justo...\"", "\"Ezekiel 25:17. The path of the righteous man...\"",
         "El coche descapotable de 1964 de Vincent Vega era del propio Tarantino y fue robado durante el rodaje.",
@@ -233,7 +235,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "The Matrix", 1999, "Lana & Lilly Wachowski",
         "Ciencia Ficcion", "Sci-Fi Action",
-        4.4f, THEME_ANNIVERSARY,
+        4.2f, THEME_ANNIVERSARY,
         "ANIVERSARIO (25 ANOS)", "ANNIVERSARY (25 YRS)",
         "\"Toma la pastilla azul y despiertas. Toma la roja y te muestro el hoyo...\"", "\"You take the blue pill, the story ends. Take the red pill, you stay in Wonderland...\"",
         "La mitica lluvia de codigo verde digital son simbolos de recetas de sushi del libro de cocina del creador.",
@@ -247,7 +249,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Interstellar", 2014, "Christopher Nolan",
         "Ciencia Ficcion", "Sci-Fi / Space",
-        4.4f, THEME_ANNIVERSARY,
+        4.5f, THEME_ANNIVERSARY,
         "ANIVERSARIO (10 ANOS)", "ANNIVERSARY (10 YRS)",
         "\"El amor es lo unico capaz de trascender el tiempo y el espacio.\"", "\"Love is the one thing that transcends time and space.\"",
         "Para disenar el agujero negro Gargantua, crearon ecuaciones fisicas que generaron papers cientificos.",
@@ -261,7 +263,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Parasite", 2019, "Bong Joon-ho",
         "Thriller / Drama", "Thriller / Drama",
-        4.6f, THEME_LETTERBOXD_TOP,
+        4.5f, THEME_LETTERBOXD_TOP,
         "TOP LETTERBOXD", "TOP LETTERBOXD",
         "\"El plan que nunca falla es el que no tiene plan.\"", "\"You know what plan never fails? No plan at all.\"",
         "La imponente casa minimalista de la familia Park no existia: fue un decorado construido desde cero.",
@@ -289,7 +291,7 @@ static const MovieItem EMBEDDED_MOVIES[] = {
     {
         "Blade Runner 2049", 2017, "Denis Villeneuve",
         "Ciencia Ficcion", "Neo-Noir / Sci-Fi",
-        4.2f, THEME_LETTERBOXD_TOP,
+        4.1f, THEME_LETTERBOXD_TOP,
         "TOP LETTERBOXD", "TOP LETTERBOXD",
         "\"Todas las mejores memorias son de alguien mas.\"", "\"All the best memories are hers.\"",
         "Apenas se uso pantalla verde: Villeneuve exigio construir decorados gigantes y niebla practica real.",
@@ -326,6 +328,286 @@ static const MovieItem EMBEDDED_MOVIES[] = {
         "The aging patriarch of an organized crime dynasty transfers control of his empire to his reluctant son.",
         "https://image.tmdb.org/t/p/w185/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
         poster_the_godfather, poster_the_godfather_len
+    },
+    // 21. The Exorcist (1973)
+    {
+        "The Exorcist", 1973, "William Friedkin",
+        "Terror Sobrenatural", "Supernatural Horror",
+        3.9f, THEME_HALLOWEEN,
+        "HALLOWEEN PICK", "HALLOWEEN PICK",
+        "\"El poder de Cristo te obliga!\"", "\"The power of Christ compels you!\"",
+        "El decorado del dormitorio se refrigeraba bajo cero para que el aliento de los actores se viera en pantalla.",
+        "The bedroom set was refrigerated below freezing so the actors' breath would be visible on camera.",
+        "Una madre busca la ayuda de dos sacerdotes cuando su hija de 12 anos es poseida por una entidad misteriosa.",
+        "When a 12-year-old girl is possessed by a mysterious entity, her mother seeks the help of two priests.",
+        "",
+        poster_the_exorcist, poster_the_exorcist_len
+    },
+    // 22. Get Out (2017)
+    {
+        "Get Out", 2017, "Jordan Peele",
+        "Terror / Thriller", "Horror / Thriller",
+        4.1f, THEME_HALLOWEEN,
+        "HALLOWEEN PICK", "HALLOWEEN PICK",
+        "\"Ahora estas en el lugar hundido.\"", "\"Now you're in the sunken place.\"",
+        "Jordan Peele gano el Oscar al Mejor Guion Original: el primer guionista negro en lograrlo en esa categoria.",
+        "Jordan Peele won the Oscar for Best Original Screenplay, the first Black screenwriter to win that category.",
+        "Chris visita por fin a la familia de su novia blanca, pero la amabilidad excesiva esconde algo inquietante.",
+        "Chris finally meets his white girlfriend's family, but their overly warm welcome hides something sinister.",
+        "",
+        poster_get_out, poster_get_out_len
+    },
+    // 23. Rosemary's Baby (1968)
+    {
+        "Rosemary's Baby", 1968, "Roman Polanski",
+        "Terror Psicologico", "Psychological Horror",
+        4.2f, THEME_HALLOWEEN,
+        "HALLOWEEN PICK", "HALLOWEEN PICK",
+        "\"No es un sueno! Esta pasando de verdad!\"", "\"This is no dream! This is really happening!\"",
+        "Ruth Gordon, la vecina entrometida Minnie Castevet, gano el Oscar a Mejor Actriz de Reparto por el papel.",
+        "Ruth Gordon, the nosy neighbour Minnie Castevet, won the Oscar for Best Supporting Actress for the role.",
+        "Una joven pareja se muda a un edificio de Nueva York y Rosemary empieza a sospechar de sus vecinos.",
+        "A young couple moves into a New York building, and pregnant Rosemary begins to suspect her neighbours.",
+        "",
+        poster_rosemarys_baby, poster_rosemarys_baby_len
+    },
+    // 24. It Follows (2014)
+    {
+        "It Follows", 2014, "David Robert Mitchell",
+        "Terror", "Horror",
+        3.4f, THEME_HALLOWEEN,
+        "HALLOWEEN PICK", "HALLOWEEN PICK",
+        "\"Es lento, pero no es tonto.\"", "\"It's slow, but it's not dumb.\"",
+        "El director se inspiro en una pesadilla recurrente de su infancia en la que algo le seguia sin descanso.",
+        "The director based it on a recurring childhood nightmare in which something slowly kept following him.",
+        "Tras un encuentro intimo, Jay descubre que una presencia la persigue caminando y adopta cualquier rostro.",
+        "After an intimate encounter, Jay is pursued by a walking presence that can take on anyone's face.",
+        "",
+        poster_it_follows, poster_it_follows_len
+    },
+    // 25. The Babadook (2014)
+    {
+        "The Babadook", 2014, "Jennifer Kent",
+        "Terror Psicologico", "Psychological Horror",
+        3.3f, THEME_HALLOWEEN,
+        "HALLOWEEN PICK", "HALLOWEEN PICK",
+        "\"Si esta en una palabra o en una mirada, no te libraras del Babadook.\"", "\"If it's in a word or it's in a look, you can't get rid of the Babadook.\"",
+        "Parte del presupuesto artistico, incluido el libro desplegable del monstruo, se pago con un Kickstarter.",
+        "Part of the art budget, including the monster's pop-up book, was raised through a Kickstarter campaign.",
+        "Una madre viuda y su hijo descubren un inquietante libro infantil y una presencia empieza a acecharles.",
+        "A widowed mother and her son find a disturbing children's book, and a sinister presence begins to haunt them.",
+        "",
+        poster_the_babadook, poster_the_babadook_len
+    },
+    // 26. Elf (2003)
+    {
+        "Elf", 2003, "Jon Favreau",
+        "Comedia Navidena", "Christmas Comedy",
+        3.5f, THEME_CHRISTMAS,
+        "CINE NAVIDENO", "CHRISTMAS PICK",
+        "\"La mejor forma de contagiar la Navidad es cantar alto para que todos lo oigan.\"", "\"The best way to spread Christmas cheer is singing loud for all to hear.\"",
+        "El famoso eructo de Buddy tras beberse el refresco lo doblo el actor de voz Maurice LaMarche.",
+        "Buddy's famous burp after chugging the soda was dubbed by voice actor Maurice LaMarche.",
+        "Un humano criado por los elfos de Santa Claus viaja a Nueva York para conocer a su padre biologico.",
+        "A human raised by Santa's elves travels to New York City to find his biological father.",
+        "",
+        poster_elf, poster_elf_len
+    },
+    // 27. Gremlins (1984)
+    {
+        "Gremlins", 1984, "Joe Dante",
+        "Comedia / Terror", "Horror Comedy",
+        3.6f, THEME_CHRISTMAS,
+        "CINE NAVIDENO", "CHRISTMAS PICK",
+        "\"No los mojes, apartalos de la luz y nunca les des de comer tras medianoche.\"", "\"Don't get them wet, keep them out of bright light, and never feed them after midnight.\"",
+        "Su violencia, junto a la de Indiana Jones y el Templo Maldito, llevo a crear la calificacion PG-13.",
+        "Its violence, along with Indiana Jones and the Temple of Doom, led to the creation of the PG-13 rating.",
+        "Billy recibe por Navidad una adorable criatura, pero romper sus tres reglas desata el caos en el pueblo.",
+        "Billy gets an adorable creature for Christmas, but breaking its three rules unleashes chaos on the town.",
+        "",
+        poster_gremlins, poster_gremlins_len
+    },
+    // 28. Love Actually (2003)
+    {
+        "Love Actually", 2003, "Richard Curtis",
+        "Comedia Romantica", "Romantic Comedy",
+        3.5f, THEME_CHRISTMAS,
+        "CINE NAVIDENO", "CHRISTMAS PICK",
+        "\"Para mi, eres perfecta.\"", "\"To me, you are perfect.\"",
+        "Christmas Is All Around, la cancion de Billy Mack, es una version del clasico Love Is All Around.",
+        "Billy Mack's song Christmas Is All Around is a reworking of the classic Love Is All Around.",
+        "Diez historias de amor entrelazadas en Londres durante las cinco semanas previas a la Navidad.",
+        "Ten intertwined love stories unfold in London during the five weeks leading up to Christmas.",
+        "",
+        poster_love_actually, poster_love_actually_len
+    },
+    // 29. Klaus (2019)
+    {
+        "Klaus", 2019, "Sergio Pablos",
+        "Animacion", "Animation",
+        4.2f, THEME_CHRISTMAS,
+        "CINE NAVIDENO", "CHRISTMAS PICK",
+        "\"Un acto desinteresado siempre provoca otro.\"", "\"A true selfless act always sparks another.\"",
+        "Hecha en SPA Studios (Madrid) con animacion 2D e iluminacion pintada; gano el BAFTA y 7 premios Annie.",
+        "Made at SPA Studios in Madrid with hand-drawn 2D and painted lighting; it won a BAFTA and 7 Annie Awards.",
+        "Un cartero egoista destinado a una isla helada se alia con un juguetero solitario y cambia el pueblo.",
+        "A selfish postman sent to a frozen island teams up with a reclusive toymaker and changes the town.",
+        "",
+        poster_klaus, poster_klaus_len
+    },
+    // 30. Edward Scissorhands (1990)
+    {
+        "Edward Scissorhands", 1990, "Tim Burton",
+        "Fantasia / Romance", "Fantasy / Romance",
+        3.9f, THEME_CHRISTMAS,
+        "CINE NAVIDENO", "CHRISTMAS PICK",
+        "\"No estoy terminado.\"", "\"I'm not finished.\"",
+        "Fue uno de los ultimos papeles en cine de Vincent Price, idolo de Burton, que interpreta al Inventor.",
+        "It was one of the last film roles of Vincent Price, Burton's idol, who plays the Inventor.",
+        "Un joven artificial con tijeras en lugar de manos es acogido por una familia de un barrio residencial.",
+        "An artificial young man with scissors for hands is taken in by a family in a pastel suburb.",
+        "",
+        poster_edward_scissorhands, poster_edward_scissorhands_len
+    },
+    // 31. Everything Everywhere All at Once (2022)
+    {
+        "Everything Everywhere All at Once", 2022, "Daniels",
+        "Ciencia Ficcion / Comedia", "Sci-Fi / Comedy",
+        4.2f, THEME_OSCARS,
+        "TEMPORADA OSCAR", "OSCAR SEASON",
+        "\"Por favor, se amable. Sobre todo cuando no sabemos que esta pasando.\"", "\"Please, be kind. Especially when we don't know what's going on.\"",
+        "Gano 7 Oscar, incluida Mejor Pelicula; Michelle Yeoh fue la primera mujer asiatica en ganar Mejor Actriz.",
+        "It won 7 Oscars including Best Picture; Michelle Yeoh became the first Asian woman to win Best Actress.",
+        "Una agobiada duena de una lavanderia descubre que debe conectar con sus vidas en otros universos.",
+        "A frazzled laundromat owner must connect with her lives in parallel universes to save the multiverse.",
+        "",
+        poster_everything_everywhere, poster_everything_everywhere_len
+    },
+    // 32. Oppenheimer (2023)
+    {
+        "Oppenheimer", 2023, "Christopher Nolan",
+        "Drama Historico", "Historical Drama",
+        4.2f, THEME_OSCARS,
+        "TEMPORADA OSCAR", "OSCAR SEASON",
+        "\"Ahora me he convertido en la Muerte, el destructor de mundos.\"", "\"Now I am become Death, the destroyer of worlds.\"",
+        "La explosion de la prueba Trinity se recreo con efectos practicos, sin imagenes generadas por ordenador.",
+        "The Trinity test explosion was recreated with practical effects, without computer-generated imagery.",
+        "La historia del fisico J. Robert Oppenheimer y su papel en el desarrollo de la bomba atomica.",
+        "The story of physicist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+        "",
+        poster_oppenheimer, poster_oppenheimer_len
+    },
+    // 33. Moonlight (2016)
+    {
+        "Moonlight", 2016, "Barry Jenkins",
+        "Drama", "Drama",
+        4.2f, THEME_OSCARS,
+        "TEMPORADA OSCAR", "OSCAR SEASON",
+        "\"En algun momento tienes que decidir por ti mismo quien vas a ser.\"", "\"At some point you gotta decide for yourself who you're gonna be.\"",
+        "Gano el Oscar a Mejor Pelicula en 2017 tras anunciarse por error La La Land como ganadora.",
+        "It won Best Picture in 2017 after La La Land was mistakenly announced as the winner.",
+        "Tres etapas en la vida de Chiron, un joven negro que crece en un barrio dificil de Miami.",
+        "Three chapters in the life of Chiron, a young Black man growing up in a rough Miami neighbourhood.",
+        "",
+        poster_moonlight, poster_moonlight_len
+    },
+    // 34. Pan's Labyrinth (2006)
+    {
+        "Pan's Labyrinth", 2006, "Guillermo del Toro",
+        "Fantasia Oscura", "Dark Fantasy",
+        4.2f, THEME_OSCARS,
+        "TEMPORADA OSCAR", "OSCAR SEASON",
+        "\"Y dicen que la princesa regreso al reino de su padre.\"", "\"And it is said that the princess returned to her father's kingdom.\"",
+        "Doug Jones interpreta al Fauno y al Hombre Palido y aprendio sus frases en espanol sin hablar el idioma.",
+        "Doug Jones plays both the Faun and the Pale Man and learned his lines in Spanish without speaking it.",
+        "En la Espana de 1944, la nina Ofelia escapa de su cruel padrastro a un mundo de fantasia inquietante.",
+        "In 1944 Spain, young Ofelia escapes her brutal stepfather into an eerie, captivating fantasy world.",
+        "",
+        poster_pans_labyrinth, poster_pans_labyrinth_len
+    },
+    // 35. Casablanca (1942)
+    {
+        "Casablanca", 1942, "Michael Curtiz",
+        "Drama Romantico", "Romantic Drama",
+        4.3f, THEME_OSCARS,
+        "TEMPORADA OSCAR", "OSCAR SEASON",
+        "\"Siempre nos quedara Paris.\"", "\"We'll always have Paris.\"",
+        "El guion se reescribia durante el rodaje y los actores no supieron el final hasta casi el ultimo momento.",
+        "The script was rewritten during filming and the cast did not know the ending until very late.",
+        "Rick, dueno de un club en Casablanca, reencuentra a su antiguo amor, que necesita su ayuda para huir.",
+        "Rick, a nightclub owner in Casablanca, meets his old flame again, who needs his help to escape.",
+        "",
+        poster_casablanca, poster_casablanca_len
+    },
+    // 36. Spirited Away (2001)
+    {
+        "Spirited Away", 2001, "Hayao Miyazaki",
+        "Animacion / Fantasia", "Animation / Fantasy",
+        4.4f, THEME_LETTERBOXD_TOP,
+        "TOP LETTERBOXD", "TOP LETTERBOXD",
+        "\"Una vez conoces a alguien, nunca lo olvidas del todo.\"", "\"Once you've met someone you never really forget them.\"",
+        "Fue la pelicula mas taquillera de Japon durante casi 20 anos y gano el Oscar de Animacion en 2003.",
+        "It was Japan's highest-grossing film for almost 20 years and won the Animated Feature Oscar in 2003.",
+        "Chihiro queda atrapada en un mundo de espiritus y debe trabajar en una casa de banos para salvar a sus padres.",
+        "Chihiro is trapped in a spirit world and must work in a bathhouse to free her parents.",
+        "",
+        poster_spirited_away, poster_spirited_away_len
+    },
+    // 37. Goodfellas (1990)
+    {
+        "Goodfellas", 1990, "Martin Scorsese",
+        "Crimen / Drama", "Crime / Drama",
+        4.5f, THEME_LETTERBOXD_TOP,
+        "TOP LETTERBOXD", "TOP LETTERBOXD",
+        "\"Desde que tengo uso de razon, siempre quise ser un gangster.\"", "\"As far back as I can remember, I always wanted to be a gangster.\"",
+        "La escena de \"Gracioso como?\" se baso en algo que le paso de verdad a Joe Pesci, que la improviso.",
+        "The \"Funny how?\" scene was based on a real experience of Joe Pesci, who improvised it in rehearsal.",
+        "La vida de Henry Hill dentro de la mafia de Nueva York durante tres decadas, de la gloria a la caida.",
+        "The story of Henry Hill and his life in the New York mob over three decades, from glory to downfall.",
+        "",
+        poster_goodfellas, poster_goodfellas_len
+    },
+    // 38. Back to the Future (1985)
+    {
+        "Back to the Future", 1985, "Robert Zemeckis",
+        "Ciencia Ficcion / Aventura", "Sci-Fi / Adventure",
+        4.2f, THEME_LETTERBOXD_TOP,
+        "TOP LETTERBOXD", "TOP LETTERBOXD",
+        "\"Carreteras? A donde vamos no necesitamos carreteras.\"", "\"Roads? Where we're going, we don't need roads.\"",
+        "Eric Stoltz rodo varias semanas como Marty McFly antes de ser sustituido por Michael J. Fox.",
+        "Eric Stoltz filmed for several weeks as Marty McFly before being replaced by Michael J. Fox.",
+        "Marty McFly viaja por accidente a 1955 en un DeLorean y debe lograr que sus padres se enamoren.",
+        "Marty McFly is accidentally sent back to 1955 in a DeLorean and must make his parents fall in love.",
+        "",
+        poster_back_to_the_future, poster_back_to_the_future_len
+    },
+    // 39. Inception (2010)
+    {
+        "Inception", 2010, "Christopher Nolan",
+        "Ciencia Ficcion / Accion", "Sci-Fi / Action",
+        4.2f, THEME_LETTERBOXD_TOP,
+        "TOP LETTERBOXD", "TOP LETTERBOXD",
+        "\"No tengas miedo de sonar un poco mas a lo grande, cariño.\"", "\"You mustn't be afraid to dream a little bigger, darling.\"",
+        "La pelea del pasillo giratorio se rodo de verdad en un decorado que rotaba sobre si mismo.",
+        "The rotating hallway fight was shot for real inside a giant set that spun around the actors.",
+        "Un ladron que roba secretos desde los suenos recibe el encargo inverso: implantar una idea.",
+        "A thief who steals secrets through dreams is offered a chance to plant an idea instead.",
+        "",
+        poster_inception, poster_inception_len
+    },
+    // 40. Amélie (2001)
+    {
+        "Amélie", 2001, "Jean-Pierre Jeunet",
+        "Comedia Romantica", "Romantic Comedy",
+        4.2f, THEME_LETTERBOXD_TOP,
+        "TOP LETTERBOXD", "TOP LETTERBOXD",
+        "\"Son tiempos dificiles para los sonadores.\"", "\"Times are hard for dreamers.\"",
+        "El papel se escribio para Emily Watson, pero no hablaba bien frances y paso a Audrey Tautou.",
+        "The role was written for Emily Watson, but her French was limited and it went to Audrey Tautou.",
+        "Una camarera timida de Montmartre decide cambiar en secreto la vida de quienes la rodean.",
+        "A shy waitress in Montmartre secretly sets out to change the lives of the people around her.",
+        "",
+        poster_amelie, poster_amelie_len
     }
 };
 

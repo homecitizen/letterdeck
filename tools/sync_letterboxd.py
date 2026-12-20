@@ -15,6 +15,11 @@ import urllib.request
 import urllib.parse
 from http.server import SimpleHTTPRequestHandler, HTTPServer
 
+# Evita que los emojis de los mensajes rompan el script en consolas de Windows
+# que no son UTF-8 (o al redirigir la salida a un archivo).
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(errors="replace")
+
 def csv_to_feed(csv_path: str, output_json: str, theme_name: str = "Letterboxd Favorites"):
     if not os.path.exists(csv_path):
         print(f"Error: No se encuentra el archivo {csv_path}")
@@ -63,11 +68,25 @@ def csv_to_feed(csv_path: str, output_json: str, theme_name: str = "Letterboxd F
 
     print(f"✔ Se importaron {len(movies)} películas a {output_json}")
 
-def serve_feed(port: int = 8080, directory: str = "data"):
-    os.chdir(os.path.join(os.path.dirname(__file__), "..", directory))
-    server = HTTPServer(("0.0.0.0", port), SimpleHTTPRequestHandler)
+class FeedOnlyHandler(SimpleHTTPRequestHandler):
+    """Sirve únicamente /feed.json: sin listado de carpetas ni otros archivos."""
+
+    def do_GET(self):
+        if self.path.split("?", 1)[0] != "/feed.json":
+            self.send_error(404)
+            return
+        super().do_GET()
+
+    def do_HEAD(self):
+        self.do_GET()
+
+
+def serve_feed(port: int = 8080, directory: str = "data", bind: str = "0.0.0.0"):
+    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", directory))
+    server = HTTPServer((bind, port), FeedOnlyHandler)
     print(f"\n📡 Servidor HTTP activo en el puerto {port}")
     print(f"   Pon esta URL en config.h (ONLINE_FEED_URL): http://<IP_DE_TU_PC>:{port}/feed.json")
+    print("   Solo se sirve feed.json. Úsalo en tu red de casa, no en redes públicas.")
     print("   Presiona Ctrl+C para detener.\n")
     try:
         server.serve_forever()
@@ -77,15 +96,17 @@ def serve_feed(port: int = 8080, directory: str = "data"):
 def main():
     parser = argparse.ArgumentParser(description="Letterboxd Sync Tool")
     parser.add_argument("--csv", help="Ruta al archivo CSV exportado de Letterboxd")
-    parser.add_argument("--out", default="../data/feed.json", help="Ruta de salida JSON")
+    parser.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "feed.json"),
+                        help="Ruta de salida JSON")
     parser.add_argument("--serve", action="store_true", help="Servir feed.json en la red local para el CYD")
     parser.add_argument("--port", type=int, default=8080, help="Puerto HTTP local")
+    parser.add_argument("--bind", default="0.0.0.0", help="IP en la que escuchar (127.0.0.1 = solo este PC)")
     args = parser.parse_args()
 
     if args.csv:
         csv_to_feed(args.csv, args.out)
     elif args.serve:
-        serve_feed(args.port)
+        serve_feed(args.port, bind=args.bind)
     else:
         parser.print_help()
 
