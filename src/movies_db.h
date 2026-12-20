@@ -1,7 +1,14 @@
 #pragma once
 #include <Arduino.h>
+// Los posters integrados se generan con `py tools/make_posters.py` (no estan en el
+// repositorio por derechos de autor). Si faltan, compila igual y muestra un marcador.
+#if __has_include("embedded_posters.h") && __has_include("embedded_posters_extra.h")
 #include "embedded_posters.h"
 #include "embedded_posters_extra.h"
+#else
+#warning "Sin posters integrados: ejecuta  py tools/make_posters.py  para generarlos"
+#include "posters_none.h"
+#endif
 
 enum MovieTheme {
     THEME_ALL_YEAR,

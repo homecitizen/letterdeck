@@ -4,3 +4,12 @@ __pycache__/
 *.pyc
 *.env
 tools/.poster_cache/
+
+# Pósters: tienen derechos de autor, así que no se publican. Se generan en local con
+# tools/make_posters.py (integrados) y tools/make_sd_catalog.py (microSD).
+src/posters/
+src/embedded_posters.h
+src/embedded_posters_extra.h
+sd/letterdeck/posters/
+# Capturas de pantalla (muestran pósters): se generan con tools/capture_screens.py
+tools/preview_*.png

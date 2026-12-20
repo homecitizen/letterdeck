@@ -3,7 +3,8 @@
 
 Dispositivo de sobremesa autónomo que muestra recomendaciones de películas, pósters oficiales de alta calidad, fichas técnicas y citas célebres con la estética oscura y minimalista de **Letterboxd**.
 
-![Vista Previa Letterboxd](tools/preview_cinema.png)
+> **Pósters**: no se incluyen en el repositorio porque tienen derechos de autor. Se descargan y preparan en tu PC
+> con dos scripts antes de grabar (ver [Pósters](#pósters)). Sin ellos compila igual y muestra un marcador con el título.
 
 ---
 
@@ -28,8 +29,8 @@ Dispositivo de sobremesa autónomo que muestra recomendaciones de películas, p�
    - En inglés muestra las citas originales de Hollywood (*"Here's Johnny!"*, *"I'm gonna make him an offer he can't refuse"*), curiosidades en inglés y sinopsis adaptadas.
    - Guardado permanente en memoria interna NVRAM.
 
-5. **Pósters Oficiales TMDb Integrados**:
-   - Pósters oficiales de $108 \times 162$ px renderizados en Flash con `TJpg_Decoder` en menos de 18 ms con fidelidad cromática real.
+5. **Pósters integrados en la Flash**:
+   - Pósters de 108×162 px (generados en tu PC, ver [Pósters](#pósters)) dibujados con `TJpg_Decoder` en menos de 18 ms.
 
 6. **Navegación Táctil**:
    - **Tocar la mitad izquierda (póster / botón inferior)**: Alterna cíclicamente entre **Cita Célebre** ➔ **Curiosidad de Rodaje** ➔ **Sinopsis**.
@@ -40,15 +41,15 @@ Dispositivo de sobremesa autónomo que muestra recomendaciones de películas, p�
 
 ## 🆕 Novedades v2
 
-![Los 7 temas (capturas reales de la pantalla)](tools/preview_themes_all.png)
-
-- **7 diseños de pantalla, todos oscuros**: 0 Clásico (el original, sin cambios), 1 Marquesina, 2 Minimal,
-  3 Neón retro, 4 Entrada de cine, 5 Calendario y 6 Ambiente (fondo con el color del póster). Se eligen en
+- **10 diseños de pantalla, todos oscuros**: 0 Clásico (el original, sin cambios), 1 Marquesina, 2 Minimal,
+  3 Neón retro, 4 Entrada de cine, 5 Calendario, 6 Ambiente (fondo con el color del póster), 7 Panorámico,
+  8 Ficha técnica y 9 Panorámico+Ficha. Se eligen en
   **Ajustes** (mantén pulsada la pantalla 1 s) o en la web, y se guardan en la memoria (NVS `theme`).
 - **Ajustes táctiles**: tema, idioma, brillo, modo noche, hora en la esquina y calibración táctil de 4 cruces.
   Muestran también la IP, `http://letterdeck.local` y la clave OTA/portal.
-- **40 películas** (antes 20) con su póster integrado; `tools/make_posters.py` los genera (calidad 85 sin
+- **40 películas integradas** (antes 20); `tools/make_posters.py` genera sus pósters (calidad 85 sin
   submuestreo de color: el doble de nítidos que los primeros).
+- **Notas reales**: la nota de cada película es su media en Letterboxd (consultada en diciembre de 2026).
 - **No solo películas de temporada**: en Halloween, Navidad y los Óscar se alterna una de la temporada con una de
   «cine» (autor, clásicos, top), cada grupo con su propio orden para no repetir.
 - **Hora tardía**: si la hora llega después de arrancar, recalcula la temporada y redibuja.
@@ -62,11 +63,11 @@ Dispositivo de sobremesa autónomo que muestra recomendaciones de películas, p�
   solo repinta ese texto.
   Cita y curiosidad a la vez (tocar el póster cambia a sinopsis), letra **Lato suavizada** (`src/fonts/`,
   `tools/make_vlw.py`), color de acento sacado del **póster** de cada película y sin barra de progreso.
-  Bocetos en Figma («CYD Cinema – bocetos», marcos 06 y 07); capturas reales en `tools/preview_themes_v3.png`.
+  Las capturas de todos los temas se sacan de la pantalla real con `py tools/capture_screens.py COM5`.
 - **Catálogo en la microSD: 160 películas más** (Navidad, Halloween, Óscar, clásicos del top de Letterboxd y
   **cine de autor**: Lynch, Béla Tarr, Coppola, Tarkovsky, Bergman, Kurosawa, Fellini, Varda, Erice...), con
   cita, curiosidad y sinopsis en ES/EN y póster a calidad 90 sin submuestreo de color (más nítido que los integrados).
-  Están en `sd/letterdeck/` (`catalog.tsv` + `posters/`): se copian a la raíz de la tarjeta o se suben por USB sin
+  Están en `sd/letterdeck/` (`catalog.tsv` + `posters/`, que se genera en local): se copian a la raíz de la tarjeta o se suben por USB sin
   sacarla con `py tools/sd_upload.py COM6` (CRC32 por archivo). Se regeneran con `py tools/make_sd_catalog.py`
   a partir de `tools/sd_movies_*.py`. Sin tarjeta, la CYD usa solo las 40 integradas. La tarjeta comparte bus con el
   táctil: se monta, se lee una película (línea + póster, ~1 s) y se desmonta.
@@ -88,15 +89,19 @@ letterdeck/
 │   ├── ui_cinema.h             ← Motor de renderizado estilo Letterboxd
 │   ├── poster_fetcher.h        ← Descarga HTTP(S) y decodificador JPEG
 │   ├── movie_catalog.h         ← Catálogo: películas integradas + las de la microSD
+│   ├── ui_themes.h             ← Los 10 diseños de pantalla
+│   ├── settings_ui.h           ← Pantalla de ajustes táctil
+│   ├── posters_none.h          ← Sustituto si aún no has generado los pósters
 │   └── touch_controller.h      ← Controlador táctil XPT2046 (bus HSPI)
 ├── data/
 │   └── feed.json               ← Ejemplo de feed (el firmware aún no lo descarga)
-├── sd/letterdeck/              ← Contenido de la microSD (catalog.tsv + posters/)
+├── sd/letterdeck/              ← Contenido de la microSD (catalog.tsv; posters/ se genera)
 └── tools/
+    ├── make_posters.py         ← Descarga y prepara los pósters integrados
     ├── make_sd_catalog.py      ← Genera sd/ a partir de tools/sd_movies_*.py
     ├── sd_upload.py            ← Sube sd/ a la tarjeta por USB
     ├── preview_card.py         ← Generador de vista previa en PC con Pillow
-    ├── preview_cinema.png      ← Imagen de muestra de la interfaz
+    ├── capture_screens.py      ← Capturas reales de la pantalla por USB
     └── sync_letterboxd.py      ← Importador de listas CSV de Letterboxd a JSON
 ```
 
@@ -104,9 +109,27 @@ letterdeck/
 
 ## 🚀 Cómo grabarlo en tu CYD (ESP32-2432S028)
 
+## Pósters
+
+Los pósters son propiedad de sus estudios, así que el repositorio no los incluye. Se generan en tu PC a partir de la
+imagen principal de cada artículo de la Wikipedia en inglés (necesitas Python con Pillow: `pip install pillow`):
+
+```powershell
+py tools/make_posters.py
+```
+```powershell
+py tools/make_sd_catalog.py
+```
+
+El primero crea los 40 pósters integrados (`src/embedded_posters*.h`) y el segundo los 160 de la microSD
+(`sd/letterdeck/posters/`). Tardan unos minutos la primera vez y guardan una caché en `tools/.poster_cache/`.
+Todo eso está en `.gitignore`. Si compilas sin generarlos, funciona igual y en lugar del póster sale un marcador.
+
+---
+
 ### Opción A: Con PlatformIO (Recomendada)
 1. Conecta la CYD por cable USB al ordenador.
-2. Abre la carpeta `letterdeck` en VS Code con PlatformIO.
+2. Genera los pósters (ver [Pósters](#pósters)) y abre la carpeta `letterdeck` en VS Code con PlatformIO.
 3. (Opcional) Abre `src/config.h` y pon el nombre de tu Wi-Fi en `WIFI_SSID` y la clave en `WIFI_PASS`.
 4. Haz clic en **Upload** (icono de la flecha en la barra inferior) o ejecuta:
 ```powershell
